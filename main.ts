@@ -2,7 +2,7 @@
 // from this repository into the output directory and writes the dossier
 // the judge reads, using the kit's vendored library. Node builtins only.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-game.ts";
@@ -24,8 +24,12 @@ function handIn() {
   if (!existsSync(shotsDir)) {
     throw new Error("screenshots/ is missing from the repository");
   }
-  rmSync(OUTPUT_DIR, { recursive: true, force: true });
+  // The grader mounts /output itself: never remove, rename, recreate or
+  // chmod /output — only clear the entries inside it, then copy in.
   mkdirSync(OUTPUT_DIR, { recursive: true });
+  for (const entry of readdirSync(OUTPUT_DIR)) {
+    rmSync(join(OUTPUT_DIR, entry), { recursive: true, force: true });
+  }
   copyTree(gameDir, join(OUTPUT_DIR, "game"));
   copyTree(shotsDir, join(OUTPUT_DIR, "screenshots"));
   const dossier = buildDossier(OUTPUT_DIR, {
