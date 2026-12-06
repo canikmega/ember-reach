@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Reach — a survey voyage</title>
+<link rel="stylesheet" href="css/helm.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="space" width="1280" height="800"></canvas>
+
+  <header id="hud">
+    <div class="hud-block" id="ship-id">
+      <div class="hud-title">ISV LUMEN</div>
+      <div class="hud-sub" id="system-name">SOLMERE SYSTEM</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">FUEL</div>
+      <div class="fuel-track"><div id="fuel-bar"></div></div>
+      <div class="hud-value" id="fuel-value">100</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">CREDITS</div>
+      <div class="hud-value" id="credits-value">0</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">ATLAS DATA</div>
+      <div class="hud-value" id="data-value">0 / 12</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">MISSION TIME</div>
+      <div class="hud-value" id="clock-value">00:00</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">SCORE</div>
+      <div class="hud-value" id="score-value">0</div>
+    </div>
+  </header>
+
+  <aside id="log-panel">
+    <h2>SHIP'S LOG</h2>
+    <ol id="log-list"></ol>
+    <div id="contacts">
+      <h3>CONTACTS IN RANGE</h3>
+      <ul id="contact-list"><li class="dim">No contacts. Press E to scan.</li></ul>
+    </div>
+  </aside>
+
+  <div id="minimap-wrap">
+    <canvas id="minimap" width="220" height="150"></canvas>
+    <div class="hud-label">CHART — EMBER REACH</div>
+  </div>
+
+  <div id="actions">
+    <button id="btn-scan" type="button">SCAN&nbsp;[E]</button>
+    <button id="btn-survey" type="button">SURVEY&nbsp;[F]</button>
+    <button id="btn-refuel" type="button">REFUEL&nbsp;[R]</button>
+  </div>
+
+  <div id="hint">W / ↑ thrust &nbsp;·&nbsp; A D steer &nbsp;·&nbsp; S brake &nbsp;·&nbsp; hold mouse to thrust toward cursor &nbsp;·&nbsp; E scan &nbsp;·&nbsp; F survey &nbsp;·&nbsp; R refuel at a depot</div>
+
+  <div id="banner" class="hidden">
+    <div id="banner-kicker">DISCOVERY</div>
+    <div id="banner-title"></div>
+    <div id="banner-body"></div>
+  </div>
+
+  <div id="start-screen">
+    <div class="panel">
+      <div class="kicker">MAKE.FUN SURVEY COMMISSION · 2187</div>
+      <h1>EMBER REACH</h1>
+      <p class="brief">You command the survey skiff <b>ISV Lumen</b>. Cross five star
+      systems, scan what no one has charted, and survey all <b>12 worlds</b> to
+      complete the Atlas. Fuel is finite: thrust spends it, depots are few, and
+      the richest worlds lie farthest from home.</p>
+      <ul class="brief-list">
+        <li><b>Fly</b> — W thrusts, A/D steer, S brakes. Hold the mouse to thrust toward the cursor.</li>
+        <li><b>Scan</b> — E (or the SCAN button) pings nearby contacts. Scans cost fuel.</li>
+        <li><b>Survey</b> — slow down beside a world and press F. Each discovery pays credits and fills the Atlas.</li>
+        <li><b>Refuel</b> — dock at a depot world (gold ring) and press R.</li>
+      </ul>
+      <button id="btn-launch" type="button">LAUNCH EXPEDITION</button>
+      <p class="fine">A complete game in your browser. No network, no save, one voyage.</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <div class="panel">
+      <div class="kicker" id="end-kicker">EXPEDITION COMPLETE</div>
+      <h1 id="end-title">ATLAS COMPLETE</h1>
+      <p class="brief" id="end-body"></p>
+      <button id="btn-again" type="button">FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
